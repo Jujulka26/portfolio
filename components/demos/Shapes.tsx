@@ -25,6 +25,20 @@ function Picture({ shape }: { shape: Shape }) {
   );
 }
 
+const Outline = ({ shape }: { shape: Shape }) => (
+  <svg className="outline" viewBox="0 0 100 100" aria-hidden="true">{shapes[shape].outline}</svg>
+);
+
+/** The game as it looks before the first move. */
+export function ShapesPicture() {
+  return (
+    <>
+      {outlines.map((shape) => <span key={shape} className="shape"><Outline shape={shape} /></span>)}
+      {pieces.map((shape) => <span key={shape} className="shape"><Picture shape={shape} /></span>)}
+    </>
+  );
+}
+
 /** Drag a shape to its outline, or tap the shape and then the outline. */
 export function Shapes() {
   const [placed, setPlaced] = useState<Shape[]>([]);
@@ -71,7 +85,7 @@ export function Shapes() {
               aria-label={full ? `${shapes[shape].name}, matched` : `${shapes[shape].name} outline`}
               onClick={() => { if (picked && !full) tryPlace(picked, shape); }}
             >
-              {full ? <Picture shape={shape} /> : <svg className="outline" viewBox="0 0 100 100" aria-hidden="true">{shapes[shape].outline}</svg>}
+              {full ? <Picture shape={shape} /> : <Outline shape={shape} />}
             </button>
           );
         })}

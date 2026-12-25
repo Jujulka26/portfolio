@@ -1,0 +1,55 @@
+/* Home: the smaller projects show their own pictures, and the lamps light the circles instead of the old wall. */
+/* Large projects: the picture is one piece, so a shade over it clears as the project scrolls in. Same timing and strength as the wall had. */
+.scene:not(.opening) .wall i, .scene:not(.opening) .wall::after { display: none; }
+.scene:not(.opening) .wall { opacity: 0; }
+@supports (animation-timeline: view()) {
+  .scene.scene:not(.opening) { view-timeline: --scene; overflow: clip visible; }
+  .scene:not(.opening) .wall { bottom: -20%; background: var(--background); mask-image: linear-gradient(#0000, #000 17%, #000 83%, #0000); animation: lit linear both; animation-timeline: --scene; animation-range: entry 10% cover 46%; }
+}
+@keyframes lit { from { opacity: 0.88; } }
+/* Smaller projects: six lamps from left to right, in the same places as on the wall. */
+.more-projects .wall { mix-blend-mode: plus-lighter; mask-image: linear-gradient(#0000, #000 12%, #000 40%, #0005 54%, #0002 75%, #0000); }
+.more-projects .wall i { background: radial-gradient(30% 62% at var(--at) 26%, #8c7d6e, #0000); }
+.more-projects [data-lamp="1"] { --at: 10%; }
+.more-projects [data-lamp="2"] { --at: 26%; }
+.more-projects [data-lamp="3"] { --at: 42%; }
+.more-projects [data-lamp="4"] { --at: 58%; }
+.more-projects [data-lamp="5"] { --at: 74%; }
+.more-projects [data-lamp="6"] { --at: 90%; }
+/* the other projects share one row, each with its own picture */
+.more-projects { padding: 3rem 0 clamp(4rem, 6.5vw, 6.5rem); }
+.more-projects ul { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); }
+.more-projects a { height: 100%; display: flex; flex-direction: column; text-decoration: none; }
+.cover { position: relative; display: block; aspect-ratio: 16 / 10.5; margin-bottom: 1.5rem; overflow: hidden; border-radius: var(--radius-large); background: var(--panel); }
+.cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff24; }
+.cover img { object-fit: cover; object-position: 0 0; }
+/* Pointing at a project lifts its picture a little: 1% larger, a deeper shadow, a brighter edge. */
+.cover { box-shadow: 0 6px 16px -8px #0009; transition: scale 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.cover::after { transition: box-shadow 0.35s var(--ease); }
+.more-projects a > :not(.cover) { position: relative; } /* the words stay above the shadow */
+@media (hover: hover) {
+  .more-projects a:hover .cover { scale: 1.01; box-shadow: 0 26px 44px -14px #000d, 0 8px 16px -6px #0009; }
+  .more-projects a:hover .cover::after { box-shadow: inset 0 0 0 1px #ffffff4d; }
+}
+.more-projects a:focus-visible .cover { scale: 1.01; }
+.more-projects a:active .cover { scale: 1; }
+.cover.drawn { display: grid; place-items: center; }
+.cover.drawn > svg { height: 72%; }
+.cover.game { grid-template: repeat(2, 1fr) / repeat(3, 1fr); gap: 6%; padding: 7% 10%; }
+.cover .shape { width: auto; max-width: none; height: 100%; min-height: 0; }
+.cover .stand { fill: none; stroke: var(--text-soft); stroke-width: 7; stroke-linecap: round; }
+.cover .cage { fill: var(--control); stroke: var(--text-soft); stroke-width: 4; }
+.cover .blades { fill: var(--accent); }
+.cover .hub { fill: var(--background); }
+.more-projects h3 { font-size: clamp(1.9rem, 2.5vw, 2.4rem); line-height: 1.12; letter-spacing: -0.012em; }
+.more-projects .kind { margin: 0.5rem 0 0.3rem; }
+.more-projects .summary { flex: 1 0 auto; line-height: 1.55; } /* takes the spare height, so the links line up */
+.see { margin-top: 0.7rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.28em; }
+.more-projects a:hover .see { text-decoration-thickness: 3px; }
+
+@media (max-width: 900px) {
+  .more-projects { padding: 3.2rem 0; }
+  .more-projects .wall { bottom: auto; height: calc(3.2rem + 56vw); } /* only behind the first picture, clear of the words */
+  .more-projects ul { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .cover { aspect-ratio: 16 / 10; margin-bottom: 1.1rem; }
+}

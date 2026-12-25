@@ -1,0 +1,29 @@
+/* Between Home and a project's page, its demo and words glide to their new place while the rest fades.
+   Browsers without view transitions, and people who asked for less motion, get a normal page change. */
+.words h1, .words h3, .words .kind, .more-projects h3, .more-projects .kind { width: fit-content; }
+:root:active-view-transition-type(project) .nav { view-transition-name: menu; }
+
+::view-transition { pointer-events: none; }
+::view-transition-group(.shared) { z-index: 2; animation-duration: 0.5s; animation-timing-function: var(--ease); }
+::view-transition-old(.shared), ::view-transition-new(.shared) { animation-duration: 0.18s; }
+::view-transition-group(.shared-name), ::view-transition-group(.shared-kind), ::view-transition-group(.shared-summary) { z-index: 3; }
+::view-transition-old(.shared-name), ::view-transition-new(.shared-name) { animation-duration: 0.1s; }
+
+/* A small picture and its demo have different heights: line them up at the top and cut both to the growing box. */
+::view-transition-group(.shared-cover) { border-radius: var(--radius-large); background: var(--panel); box-shadow: var(--panel-shadow); }
+::view-transition-image-pair(.shared-cover) { overflow: clip; border-radius: inherit; }
+
+/* The old page lies on top of the new one and fades away, so the light never dips. */
+::view-transition-group(.page-out) { z-index: 1; background: var(--background); animation: page-out 0.25s ease-out both; }
+::view-transition-old(.page-out), ::view-transition-new(.page-in) { animation: none; }
+@keyframes page-out { to { opacity: 0; } }
+
+/* The menu stays still, above everything that moves. */
+::view-transition-group(menu) { z-index: 4; animation: none; }
+::view-transition-old(menu) { display: none; }
+::view-transition-new(menu) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  ::view-transition-old(*), ::view-transition-group(.page-out) { display: none; }
+}

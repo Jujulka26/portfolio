@@ -1,7 +1,7 @@
 [
-  { "group": "Front end", "skills": ["Figma", "Flutter", "Next.js", "Angular", "JavaScript", "HTML and CSS"] },
+  { "group": "Front end", "skills": ["Figma", "Flutter", "Next.js", "Angular", "TypeScript", "JavaScript", "HTML and CSS"] },
   { "group": "Back end", "skills": ["Java", "Spring Boot", "Python", "FastAPI", "PHP"] },
   { "group": "Machine learning", "skills": ["LightGBM", "CatBoost", "scikit-learn", "SHAP", "YOLOv8"] },
   { "group": "Data", "skills": ["MySQL", "PostgreSQL", "Firebase", "Power BI"] },
-  { "group": "Testing and DevOps", "skills": ["Git", "Docker", "Cypress", "Snyk", "JMeter", "Postman"] }
+  { "group": "Testing and DevOps", "skills": ["Git", "GitHub Actions", "Docker", "Kubernetes", "Terraform", "Cypress", "Snyk", "JMeter", "Postman"] }
 ]

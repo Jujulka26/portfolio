@@ -1,0 +1,182 @@
+/* NEO-SWISS BRUTALISM: paper, black ink, hard edges, one burst of colour.
+   A theme sets these values and, where needed, its own picture and layout. The words never change. */
+[data-theme="neo-swiss"] {
+  --font: var(--figtree), system-ui, sans-serif;
+  --display-font: var(--archivo), "Arial Narrow", sans-serif;
+  --mono-font: var(--mono), ui-monospace, monospace;
+  --ink: #0d0d0c;
+  --paper: #f4f3ee;
+  --lime: #cff367;
+  --pink: #d72f92;
+  --edge: 2px solid var(--ink);
+  --colour: url("./neo-swiss/grain.png") 0 0 / 260px, url("./neo-swiss/colour.webp") 0 0 / 100% 100%;
+  --background: var(--paper);
+  --text: var(--ink);
+  --text-soft: #2c2c29;
+  --line: var(--ink);
+  --track: var(--ink);
+  --panel: #fbfaf7;
+  --control: #e8e7e0;
+  --control-hover: #d8d7ce;
+  --accent: #b3166f;
+  --on-accent: #fff;
+  --button: var(--ink);
+  --on-button: var(--paper);
+  --danger: #a01622;
+  --radius: 0px;
+  --radius-large: 0px;
+  --panel-shadow: none;
+  --photo-background: var(--lime);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  color-scheme: light;
+}
+
+/* Letters */
+[data-theme="neo-swiss"] :is(h1, h2, h3, .role) { font-family: var(--display-font); font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.96; }
+[data-theme="neo-swiss"] :is(h1, .role) { font-size: calc(var(--display) * 1.2); }
+[data-theme="neo-swiss"] .role { max-width: 17ch; margin-top: 0.22em; color: var(--text); }
+[data-theme="neo-swiss"] h2 { font-size: clamp(2.7rem, 4vw, 3.8rem); }
+[data-theme="neo-swiss"] .contact h2 { max-width: 13ch; font-size: calc(var(--display) * 1.36); }
+[data-theme="neo-swiss"] .more-projects h3 { font-size: clamp(1.9rem, 2.3vw, 2.3rem); }
+[data-theme="neo-swiss"] .scene h3 { font-size: clamp(2.8rem, 4.4vw, 4.1rem); }
+[data-theme="neo-swiss"] :is(.kind, .intro) { font-family: var(--mono-font); letter-spacing: 0; color: var(--text); }
+[data-theme="neo-swiss"] .kind { font-size: 0.92rem; text-transform: uppercase; }
+[data-theme="neo-swiss"] .intro { max-width: 50ch; margin: 1.3rem 0 1.6rem; font-size: 1rem; }
+
+/* Buttons and menu */
+[data-theme="neo-swiss"] .btn { border: var(--edge); }
+[data-theme="neo-swiss"] .btn:hover { background: var(--lime); color: var(--ink); }
+[data-theme="neo-swiss"] .btn.quiet { background: var(--panel); }
+[data-theme="neo-swiss"] .nav { border-bottom: var(--edge); }
+[data-theme="neo-swiss"] .nav nav [aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 4px; text-underline-offset: 0.4em; }
+
+/* Paper behind every page */
+[data-theme="neo-swiss"] .sculpture { background: var(--background); }
+[data-theme="neo-swiss"] .sculpture::before { display: none; }
+[data-theme="neo-swiss"] .sculpture::after { position: absolute; inset: 0; height: auto; background: url("./neo-swiss/grain.png") 0 0 / 420px; mix-blend-mode: multiply; opacity: 0.055; }
+
+/* First screen: paper, one picture, one block of colour. --from is where the words start and --block where the
+   colour starts: the words always stop before it, and the screen grows when the text is larger than the screen. */
+[data-theme="neo-swiss"] .hero { --from: max(var(--gutter), (100vw - 1352px) / 2 + var(--gutter)); --block: 45.5vw; display: grid; height: auto; min-height: var(--hero); border-bottom: var(--edge); }
+[data-theme="neo-swiss"] .hero .wrap { width: 100%; height: auto; padding-top: 1.6rem; padding-bottom: 1.6rem; }
+[data-theme="neo-swiss"] .hero h1 { padding: 0.1em 0.2em 0.08em; background: var(--ink); color: var(--paper); }
+[data-theme="neo-swiss"] .hero::before { content: ""; position: absolute; z-index: 1; left: var(--block); bottom: 0; width: 17%; height: 36%; background: var(--colour); background-blend-mode: overlay; border: var(--edge); border-bottom: 0; }
+[data-theme="neo-swiss"] .hero-picture { position: absolute; inset: 0 0 0 53%; display: block; overflow: hidden; background: #ececea; border-left: var(--edge); }
+[data-theme="neo-swiss"] .hero-picture svg { display: block; width: 100%; height: 100%; }
+[data-theme="neo-swiss"] .hero-picture rect { fill: none; stroke: var(--pink); stroke-width: 12; }
+[data-theme="neo-swiss"] .hero-picture path { fill: var(--pink); }
+[data-theme="neo-swiss"] .hero-picture text { fill: #fff; font: 800 78px var(--display-font); font-stretch: 70%; letter-spacing: 0.03em; }
+
+/* Every demo throws a hard shadow, and the shadow is the colour */
+[data-theme="neo-swiss"] .scene > .wrap { isolation: isolate; }
+[data-theme="neo-swiss"] .scene .wall { display: none; }
+[data-theme="neo-swiss"] .stage, [data-theme="neo-swiss"] .stage.swipe-stage { position: relative; overflow: visible; background: var(--panel); border: var(--edge); box-shadow: none; }
+[data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { content: ""; position: absolute; z-index: -1; inset: 20px -22px -22px 20px; background: var(--colour); background-blend-mode: overlay; border: var(--edge); }
+/* PawPal is the other way around: it stands on the colour and throws a black shadow */
+[data-theme="neo-swiss"] .stage.swipe-stage { padding: clamp(16px, 2.2vw, 30px); background: url("./neo-swiss/grain.png") 0 0 / 260px, url("./neo-swiss/colour-up.webp") 0 0 / 100% 100%; background-blend-mode: overlay; }
+[data-theme="neo-swiss"] .stage.swipe-stage::before { background: var(--ink); }
+[data-theme="neo-swiss"] .swipe-stage .swipe > p { padding: 0.2rem 0.8rem; background: var(--ink); color: var(--paper); }
+[data-theme="neo-swiss"] .swipe-stage .pet { box-shadow: none; outline: 2px solid var(--ink); }
+
+/* K8s Pipeline: the page turns black once */
+[data-theme="neo-swiss"] .scene.wide:not(.opening) { --background: var(--ink); --text: var(--paper); --text-soft: #d9d8d0; --button: var(--paper); --on-button: var(--ink); background: var(--ink); color: var(--text); }
+[data-theme="neo-swiss"] .scene.wide .stage { --background: var(--paper); --text: var(--ink); --text-soft: #2c2c29; --button: var(--ink); --on-button: var(--paper); color: var(--ink); }
+
+/* Project pages: the first frame is paper, the second black, the third lime */
+[data-theme="neo-swiss"] .frame { border: var(--edge); box-shadow: 8px 8px 0 var(--ink); }
+[data-theme="neo-swiss"] .frame dt { font-family: var(--display-font); font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.012em; }
+[data-theme="neo-swiss"] .frame dl { background: var(--panel); }
+[data-theme="neo-swiss"] .three .skill { font-family: var(--mono-font); font-size: 0.92rem; text-transform: uppercase; }
+[data-theme="neo-swiss"] li:nth-child(2) .frame dl { --line: #6d6c66; background: var(--ink); color: var(--paper); }
+[data-theme="neo-swiss"] li:nth-child(3) .frame dl { background: var(--lime); }
+[data-theme="neo-swiss"] .frame img + dl { border-top: var(--edge); }
+[data-theme="neo-swiss"] .frame dl > div + div { border-top-width: 2px; }
+[data-theme="neo-swiss"] .sections section { border-top: 6px solid var(--ink); }
+[data-theme="neo-swiss"] .sections h2 { font-size: clamp(2.1rem, 2.9vw, 2.8rem); }
+[data-theme="neo-swiss"] .steps li { border-top: 6px solid var(--ink); }
+[data-theme="neo-swiss"] .outcomes dt { text-transform: uppercase; font-family: var(--display-font); font-stretch: 70%; font-weight: 800; letter-spacing: -0.012em; }
+[data-theme="neo-swiss"] .table { background: var(--panel); border: var(--edge); }
+[data-theme="neo-swiss"] .table thead { background: var(--ink); color: var(--paper); }
+[data-theme="neo-swiss"] .table .strong { background: var(--lime); }
+[data-theme="neo-swiss"] .bars i { background: var(--ink); }
+[data-theme="neo-swiss"] .bars li:first-child i { background: var(--pink); }
+[data-theme="neo-swiss"] .line { border-top: var(--edge); }
+
+/* Smaller projects */
+[data-theme="neo-swiss"] .more-projects .wall { display: none; }
+[data-theme="neo-swiss"] .cover { border: var(--edge); background-color: var(--panel); box-shadow: 8px 8px 0 var(--ink); }
+[data-theme="neo-swiss"] .cover.drawn { background: var(--panel); }
+[data-theme="neo-swiss"] .more-projects a:hover .cover { box-shadow: 10px 10px 0 var(--pink); }
+[data-theme="neo-swiss"] .cover::after, [data-theme="neo-swiss"] .more-projects a:hover .cover::after { box-shadow: none; }
+
+/* The end: a building, with the words on a sheet of paper */
+[data-theme="neo-swiss"] .contact { isolation: isolate; padding: 5.5rem 1.25rem 6rem; background: url("./neo-swiss/building.webp") 50% 40% / cover; border-top: var(--edge); }
+[data-theme="neo-swiss"] .contact .backdrop { display: none; }
+[data-theme="neo-swiss"] .contact .wrap { isolation: auto; width: fit-content; padding: 3rem 3.4rem; background: var(--paper); border: var(--edge); }
+
+/* About: plain paper, no light behind Education */
+[data-theme="neo-swiss"] .wall, [data-theme="neo-swiss"] .wall i { mix-blend-mode: normal; }
+[data-theme="neo-swiss"] .wall i { background: radial-gradient(34% 74% at var(--at) 20%, var(--lime), #f6a3cb 46%, #f6a3cb00); }
+[data-theme="neo-swiss"] #education .wall { display: none; }
+[data-theme="neo-swiss"] [data-lamp="1"] { --at: 8%; }
+[data-theme="neo-swiss"] [data-lamp="2"] { --at: 25%; }
+[data-theme="neo-swiss"] [data-lamp="3"] { --at: 42%; }
+[data-theme="neo-swiss"] [data-lamp="4"] { --at: 59%; }
+[data-theme="neo-swiss"] [data-lamp="5"] { --at: 76%; }
+[data-theme="neo-swiss"] [data-lamp="6"] { --at: 93%; }
+
+@media (min-width: 901px) {
+  [data-theme="neo-swiss"] .hero .intro { max-width: min(50ch, var(--block) - var(--from) - 1.2rem); }
+  [data-theme="neo-swiss"] .hero .actions { max-width: calc(var(--block) - var(--from) - 1.2rem); }
+  [data-theme="neo-swiss"] .hero .role { max-width: min(17ch, 53vw - var(--from) - 1rem); }
+  [data-theme="neo-swiss"] .scene { padding: 3.6rem 0 4.4rem; }
+  [data-theme="neo-swiss"] .swipe-stage .deck { width: min(100%, 306px); height: 356px; }
+}
+@media (min-width: 901px) and (max-width: 1400px) {
+  [data-theme="neo-swiss"] .hero { --block: 48vw; }
+  [data-theme="neo-swiss"] .hero::before { height: 30%; }
+}
+@media (max-width: 900px) {
+  /* The picture stands above the words, in the space they leave */
+  [data-theme="neo-swiss"] .hero { --words: 36.5rem; min-height: max(var(--hero), var(--words) + 9rem); }
+  [data-theme="neo-swiss"] .hero .wrap { margin-bottom: 0; padding-bottom: 2.2rem; }
+  [data-theme="neo-swiss"] .hero-picture { inset: 0 0 auto; height: calc(100% - var(--words)); border: 0; border-bottom: var(--edge); }
+  [data-theme="neo-swiss"] .hero-picture svg { overflow: visible; translate: 0 14%; } /* keeps the marked person in view */
+  [data-theme="neo-swiss"] .hero::before { inset: calc(100% - var(--words) - 2.6rem) auto auto 0; width: 27%; height: 3.6rem; border: var(--edge); border-left: 0; }
+  [data-theme="neo-swiss"] .contact h2 { font-size: calc(var(--display) * 1.2); }
+  [data-theme="neo-swiss"] .contact .wrap { padding: 2rem 1.3rem; }
+  [data-theme="neo-swiss"] .contact .btn { padding: 0 0.95rem; }
+  [data-theme="neo-swiss"] .contact .actions { gap: 0.5rem; }
+  [data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { inset: 12px -12px -12px 12px; }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  /* A very small phone has room for the words only */
+  [data-theme="neo-swiss"] .hero { min-height: var(--hero); }
+  [data-theme="neo-swiss"] .hero-picture, [data-theme="neo-swiss"] .hero::before { display: none; }
+}
+
+/* Words on the red and pink states of the demos */
+[data-theme="neo-swiss"] .pipeline .failed, [data-theme="neo-swiss"] .monitor:not(.normal) .readout, [data-theme="neo-swiss"] .monitor:not(.normal) .readout b { color: var(--on-accent); }
+
+/* Dark is the same print with ink and paper swapped. Lime and pink stay, and words on lime stay black. */
+[data-theme="neo-swiss"][data-mode="dark"] {
+  --ink: #f1f0ea;
+  --paper: #141413;
+  --black: #0d0d0c;
+  --text-soft: #cfcec6;
+  --panel: #1f1f1d;
+  --control: #2d2d2a;
+  --control-hover: #3f3f3b;
+  --accent: #ff86c6;
+  --on-accent: var(--black);
+  --danger: #ff8a80;
+  color-scheme: dark;
+}
+[data-theme="neo-swiss"][data-mode="dark"] .btn:hover { color: var(--black); }
+[data-theme="neo-swiss"][data-mode="dark"] li:nth-child(3) .frame dl { --line: var(--black); color: var(--black); }
+[data-theme="neo-swiss"][data-mode="dark"] .table .strong { color: var(--black); }
+[data-theme="neo-swiss"][data-mode="dark"] .hero-picture image { filter: brightness(0.72); }
+[data-theme="neo-swiss"][data-mode="dark"] .contact { background: linear-gradient(#0d0d0ca6, #0d0d0ca6), url("./neo-swiss/building.webp") 50% 40% / cover; }
+/* The one black page part becomes a lighter grey, so it still stands apart */
+[data-theme="neo-swiss"][data-mode="dark"] .scene.wide:not(.opening) { --background: #2b2b28; --text: var(--ink); --text-soft: #cfcec6; --button: var(--ink); --on-button: var(--paper); background: var(--background); }
+[data-theme="neo-swiss"][data-mode="dark"] .scene.wide .stage { --text-soft: #cfcec6; }

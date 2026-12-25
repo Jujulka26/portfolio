@@ -2,7 +2,7 @@ import type { Profile } from "@/lib/content";
 
 export function Contact({ profile }: { profile: Profile }) {
   return (
-    <section id="contact" className="contact">
+    <footer id="contact" className="contact">
       <div className="backdrop" aria-hidden="true" />
       <div className="wrap">
         <h2>{profile.contact}</h2>
@@ -12,6 +12,6 @@ export function Contact({ profile }: { profile: Profile }) {
           <a className="btn quiet" href={profile.github}>GitHub</a>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

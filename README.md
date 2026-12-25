@@ -20,7 +20,7 @@ All text lives in `content/`. No code changes are needed.
 | Name, introduction, contact, CV | `profile.json` |
 | Projects | `projects.json` |
 | Skills | `skills.json` |
-| Schools and the year slider | `education.json` |
+| Schools | `education.json` |
 | Jobs | `work.json` |
 | Certificates | `certificates.json` |
 
@@ -68,4 +68,13 @@ Every push to `main` builds the site and puts it on GitHub Pages: https://jujulk
 
 ## Themes
 
-Colors, font and pictures are in `themes/`. The page picks one with `data-theme` in `app/layout.tsx`.
+Colors, fonts and pictures are in `themes/`.
+
+| Theme | File | Status |
+| --- | --- | --- |
+| Neo-Swiss Brutalism | `neo-swiss.css` | In use |
+| Modern | `premium.css` | Archived |
+
+To change the theme, edit `app/layout.tsx`: import its file, and set `data-theme`.
+
+Visitors choose the text size and Light or Dark in the menu. Light is what a new visitor sees. The dark colors are at the end of `neo-swiss.css`.

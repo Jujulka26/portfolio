@@ -1,12 +1,18 @@
 /* The small working demos inside Projects. They take their colors from the theme. */
-.stage { display: grid; align-items: center; min-height: 404px; padding: 1rem clamp(0.9rem, 2.4vw, 1.8rem); overflow: clip; border-radius: var(--radius-large); background: var(--panel); box-shadow: var(--panel-shadow); }
+.stage { display: grid; align-items: center; min-height: 500px; padding: 1.6rem clamp(0.9rem, 2.6vw, 2.2rem); overflow: clip; border-radius: var(--radius-large); background: var(--panel); box-shadow: var(--panel-shadow); }
 .stage > * { min-width: 0; }
 .stage .picture { width: 100%; border-radius: var(--radius); }
 
-/* PawPal */
+/* PawPal: the cards stand on the wall itself. */
+.swipe-stage { padding: 0; overflow: visible; background: none; box-shadow: none; }
+.swipe-stage .actions { position: relative; z-index: 9; }
+.swipe-stage .swipe > p { order: 3; }
+.swipe-stage .deck { width: min(100%, 330px); height: 384px; }
+.swipe-stage .pet { box-shadow: 0 2px 4px #0006, 0 30px 50px -16px #000b; }
+.scene:has(.swipe-stage) { overflow: clip; }
 .swipe { display: grid; justify-items: center; gap: 0.8rem; text-align: center; }
 .swipe > p { font-weight: 500; }
-.deck { position: relative; width: min(100%, 236px); height: 264px; margin-bottom: 0.7rem; }
+.deck { position: relative; width: min(100%, 290px); height: 330px; margin-bottom: 0.7rem; }
 .pet { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-large); background: #f8f6f2; color: #17181b; text-align: left; line-height: 1.35; cursor: grab; user-select: none; touch-action: pan-y; transition: transform 0.45s var(--ease), opacity 0.45s, visibility 0.45s; }
 .pet > img { width: 100%; flex: 1; min-height: 0; object-fit: cover; pointer-events: none; }
 .pet > div { padding: 0.6rem 1rem 0.75rem; }
@@ -19,7 +25,7 @@
 .stamp.no { right: 0.9rem; background: #17181b; color: #fff; }
 
 /* Counselor Matching */
-.matching { display: grid; gap: 0.5rem; }
+.matching { display: grid; gap: 0.7rem; }
 .matching fieldset { min-width: 0; padding: 0; border: 0; }
 .matching legend { padding: 0 0 0.15rem; font-weight: 500; line-height: 1.4; }
 .matching fieldset > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -29,7 +35,11 @@
 .matching label:hover span { background: var(--control-hover); }
 .matching :checked + span, .matching label:hover :checked + span { background: var(--button); color: var(--on-button); }
 .matching :focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-.matching ul { --row: 58px; position: relative; height: calc(var(--row) * 3 - 6px); margin-top: 0.4rem; }
+@media (max-width: 600px) { /* a longer word moves to a second row instead of touching the edge */
+  .matching fieldset > div { grid-template-columns: repeat(auto-fit, minmax(5.7rem, 1fr)); }
+  .matching label span { font-size: 0.94rem; }
+}
+.matching ul { --row: max(74px, 74px + (1rem - 16px) * 5); position: relative; height: calc(var(--row) * 3 - 6px); margin-top: 0.4rem; }
 .matching li { position: absolute; inset: 0 0 auto; height: calc(var(--row) - 6px); display: flex; justify-content: space-between; align-items: center; padding: 0 1rem; border-radius: var(--radius); background: var(--control); line-height: 1.25; transform: translateY(calc(var(--place) * var(--row))); transition: transform 0.55s var(--ease), background 0.3s, color 0.3s; }
 .matching li.best { background: var(--accent); color: var(--on-accent); }
 .matching strong { display: block; font-weight: 600; }
@@ -53,10 +63,19 @@
 .pipeline .skipped { opacity: 0.7; }
 .pipeline > p { font-weight: 500; }
 
+@media (min-width: 901px) {
+  .pipeline-stage { min-height: 0; padding-block: 2rem; }
+  .pipeline { gap: 1.3rem; }
+  .pipeline ol { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .pipeline li { display: grid; align-content: space-between; justify-items: start; gap: 0.1rem; min-height: 150px; padding: 1rem; }
+  .pipeline li svg { margin-bottom: auto; }
+  .pipeline li strong { align-self: end; }
+}
+
 /* NeuroNurture */
 .shapes .row { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; }
 .shapes .row + .row { margin-top: 1.6rem; }
-.shape { width: 104px; max-width: 27vw; aspect-ratio: 1; touch-action: manipulation; }
+.shape { width: 128px; max-width: 27vw; aspect-ratio: 1; touch-action: manipulation; }
 .shape svg { width: 100%; height: 100%; pointer-events: none; }
 .shape .outline { fill: var(--control); stroke: var(--text-soft); stroke-width: 3; stroke-dasharray: 7 7; stroke-linejoin: round; }
 .toy > circle { fill: #f2b36b; }
@@ -73,7 +92,7 @@
 
 /* Indoor Monitor */
 .monitor { display: grid; gap: 0.9rem; }
-.monitor > svg { width: 100px; margin: 0 auto; }
+.monitor > svg { width: 128px; margin: 0 auto; }
 .monitor .stand { fill: none; stroke: var(--text-soft); stroke-width: 7; stroke-linecap: round; }
 .monitor .cage { fill: var(--control); stroke: var(--text-soft); stroke-width: 4; }
 .monitor .blades { fill: var(--accent); transform-origin: 60px 60px; transform-box: view-box; }
