@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pawpal",
+    "name": "PawPal",
+    "kind": "Pet adoption app",
+    "summary": "A mobile app for discovering and adopting pets, with swipe-based browsing and sandbox payments.",
+    "purpose": "Makes browsing pets for adoption quick and familiar, one profile at a time.",
+    "stack": [
+      { "name": "Flutter", "use": "Mobile app" },
+      { "name": "PHP", "use": "Back end" },
+      { "name": "MySQL", "use": "Database" },
+      { "name": "Billplz", "use": "Payment sandbox" }
+    ],
+    "demo": "swipe",
+    "code": "https://github.com/Jujulka26/pawpal"
+  },
+  {
+    "id": "counselor-matching",
+    "name": "Counselor Matching",
+    "kind": "Final year project",
+    "summary": "A recommendation system that matches clients with counselors using machine learning. The demo runs a simplified model on sample data.",
+    "purpose": "Helps clients find a suitable counselor and understand why each one is recommended.",
+    "stack": [
+      { "name": "Streamlit", "use": "Interface" },
+      { "name": "FastAPI", "use": "API" },
+      { "name": "SHAP", "use": "Explainability" },
+      { "name": "LightGBM, CatBoost", "use": "Matching models" }
+    ],
+    "demo": "matching",
+    "code": "https://github.com/Jujulka26/client-counselor-matching"
+  },
+  {
+    "id": "k8s-pipeline",
+    "name": "K8s Pipeline",
+    "kind": "CI/CD pipeline",
+    "summary": "An automated pipeline that tests, scans, builds and deploys an application to Kubernetes.",
+    "purpose": "Stops a failing build before it reaches users.",
+    "stack": [
+      { "name": "GitHub Actions", "use": "CI/CD" },
+      { "name": "Docker", "use": "Containers" },
+      { "name": "Kubernetes", "use": "Orchestration" },
+      { "name": "Grafana", "use": "Monitoring" }
+    ],
+    "demo": "pipeline",
+    "code": "https://github.com/Jujulka26/k8s-devops-pipeline"
+  },
+  {
+    "id": "neuronurture",
+    "name": "NeuroNurture",
+    "kind": "Learning games for children",
+    "summary": "A set of autism-friendly learning games with saved progress.",
+    "purpose": "Uses calm screens and simple interactions to keep children focused on one task at a time.",
+    "stack": [
+      { "name": "Flutter", "use": "Mobile app" },
+      { "name": "Firebase", "use": "Data storage" }
+    ],
+    "demo": "shapes",
+    "code": "https://github.com/Jujulka26/neuro-nurture"
+  },
+  {
+    "id": "indoor-monitor",
+    "name": "Indoor Monitor",
+    "kind": "IoT monitoring system",
+    "summary": "An ESP32 system that tracks temperature and gas levels, and activates a fan and buzzer when readings are unsafe.",
+    "purpose": "Alerts occupants and responds automatically, before anyone needs to check a screen.",
+    "stack": [
+      { "name": "ESP32", "use": "Microcontroller" },
+      { "name": "Arduino C++", "use": "Firmware" },
+      { "name": "Flask", "use": "Web server" },
+      { "name": "SQLite", "use": "Data storage" }
+    ],
+    "demo": "monitor",
+    "code": "https://github.com/Jujulka26/indoor-environment-monitor"
+  },
+  {
+    "id": "network-dashboard",
+    "name": "Network Dashboard",
+    "kind": "Interface prototype",
+    "summary": "A front-end prototype for monitoring a building’s network, with floor plans, alerts and bandwidth charts. It runs on sample data.",
+    "purpose": "Explores how a support team could find a fault faster by seeing it on the floor plan.",
+    "stack": [
+      { "name": "Next.js", "use": "Framework" },
+      { "name": "TypeScript", "use": "Language" }
+    ],
+    "demo": "website",
+    "code": "https://github.com/Jujulka26/network-status-dashboard",
+    "live": { "label": "Open prototype", "url": "https://jujulka26.github.io/network-status-dashboard/" },
+    "image": { "src": "/projects/network-dashboard.webp", "alt": "Network dashboard with device and bandwidth panels" }
+  }
+]

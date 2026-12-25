@@ -1,0 +1,33 @@
+{
+  "name": "Wee Jun Jeang",
+  "title": "Software Developer",
+  "role": "Software developer with a human-centered approach.",
+  "intro": "Final-year Computer Science student specializing in Human-Computer Interaction. I build web, mobile and machine learning applications.",
+  "headline": "Software designed around the people who\u00a0use\u00a0it.",
+  "about": "I develop complete applications, from the interface to the server and the machine learning model behind it. My background in Human-Computer Interaction keeps usability and accessibility part of every build.",
+  "facts": [
+    { "label": "Degree", "value": "Bachelor of Computer Science with Honours, CGPA 3.92" },
+    { "label": "Languages", "value": "English, Mandarin and Malay" }
+  ],
+  "strengths": [
+    {
+      "name": "Application development",
+      "text": "Web and mobile apps, APIs, automated tests and deployment.",
+      "tools": ["Flutter", "Next.js", "Angular", "Spring Boot", "Docker"]
+    },
+    {
+      "name": "Machine learning",
+      "text": "Model training, evaluation and explainable predictions.",
+      "tools": ["Python", "LightGBM", "CatBoost", "SHAP", "YOLOv8"]
+    },
+    {
+      "name": "Interface design",
+      "text": "Clear layouts, readable typography and accessible color.",
+      "tools": ["Figma", "HTML and CSS"]
+    }
+  ],
+  "contact": "Open to software development roles.",
+  "email": "weejunjeang264@gmail.com",
+  "github": "https://github.com/Jujulka26",
+  "linkedin": "https://www.linkedin.com/in/wee-jun-jeang-4b93993b7/"
+}

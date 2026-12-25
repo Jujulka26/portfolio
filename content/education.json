@@ -1,0 +1,28 @@
+{
+  "schools": [
+    {
+      "school": "SMK Pahi",
+      "course": "STPM, Science Stream",
+      "start": 2021,
+      "end": 2023,
+      "cgpa": "3.75",
+      "notes": ["MUET Band 4"]
+    },
+    {
+      "school": "Universiti Utara Malaysia",
+      "course": "Bachelor of Computer Science with Honours",
+      "start": 2023,
+      "end": null,
+      "cgpa": "3.92",
+      "notes": ["Specialization: Human-Computer Interaction"]
+    }
+  ],
+  "years": [
+    { "year": 2021, "text": "Began STPM at SMK Pahi." },
+    { "year": 2022, "text": "STPM, Science Stream." },
+    { "year": 2023, "text": "Completed STPM with a 3.75 CGPA and began Computer Science at UUM." },
+    { "year": 2024, "text": "Bachelor of Computer Science, specializing in Human-Computer Interaction." },
+    { "year": 2025, "text": "Building web, mobile and machine learning projects." },
+    { "year": 2026, "text": "Final year, with a 3.92 CGPA to date." }
+  ]
+}
