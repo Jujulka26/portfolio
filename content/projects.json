@@ -1,90 +1,693 @@
 [
   {
-    "id": "pawpal",
-    "name": "PawPal",
-    "kind": "Pet adoption app",
-    "summary": "A mobile app for discovering and adopting pets, with swipe-based browsing and sandbox payments.",
-    "purpose": "Makes browsing pets for adoption quick and familiar, one profile at a time.",
-    "stack": [
-      { "name": "Flutter", "use": "Mobile app" },
-      { "name": "PHP", "use": "Back end" },
-      { "name": "MySQL", "use": "Database" },
-      { "name": "Billplz", "use": "Payment sandbox" }
-    ],
-    "demo": "swipe",
-    "code": "https://github.com/Jujulka26/pawpal"
-  },
-  {
     "id": "counselor-matching",
     "name": "Counselor Matching",
-    "kind": "Final year project",
-    "summary": "A recommendation system that matches clients with counselors using machine learning. The demo runs a simplified model on sample data.",
-    "purpose": "Helps clients find a suitable counselor and understand why each one is recommended.",
+    "kind": "Final year project · Explainable AI · Machine learning",
+    "summary": "Matches clients with counselors using machine learning, and shows the reasons behind every match.",
     "stack": [
-      { "name": "Streamlit", "use": "Interface" },
-      { "name": "FastAPI", "use": "API" },
-      { "name": "SHAP", "use": "Explainability" },
-      { "name": "LightGBM, CatBoost", "use": "Matching models" }
+      "Streamlit",
+      "FastAPI",
+      "LightGBM",
+      "CatBoost",
+      "SHAP"
     ],
     "demo": "matching",
-    "code": "https://github.com/Jujulka26/client-counselor-matching"
+    "code": "https://github.com/Jujulka26/client-counselor-matching",
+    "highlights": [
+      {
+        "skill": "Explainable AI",
+        "heading": "Clear reasons",
+        "text": "For every match, SHAP shows which factors raised the score and which lowered it.",
+        "picture": {
+          "src": "/projects/matching-shap.webp",
+          "alt": "What influenced this match: the counselor’s specialty raised the score the most, and never having had counseling before lowered it a little",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Machine learning",
+        "heading": "Beats guessing",
+        "text": "LightGBM and CatBoost score each counselor on eight factors, and their average counts.",
+        "facts": [
+          {
+            "value": "80%",
+            "label": "Good and poor matches told apart correctly, on unseen synthetic data"
+          },
+          {
+            "value": "53%",
+            "label": "Always guessing the most common answer"
+          }
+        ]
+      },
+      {
+        "skill": "User acceptance testing",
+        "heading": "Tested with users",
+        "text": "Tested with 32 people, and reviewed by three counseling experts.",
+        "facts": [
+          {
+            "value": "94%",
+            "label": "Understood the explanations"
+          },
+          {
+            "value": "70 / 100",
+            "label": "Ease of use (SUS). The usual average is 68"
+          },
+          {
+            "value": "4 / 5",
+            "label": "Average rating of the features"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "Filter",
+        "text": "Leaves out counselors who don’t speak the client’s language, aren’t free or already have five open cases."
+      },
+      {
+        "name": "Score",
+        "text": "LightGBM and CatBoost score each counselor. Specialists in the client’s concern always rank first."
+      },
+      {
+        "name": "Explain",
+        "text": "SHAP shows what raised or lowered the score."
+      },
+      {
+        "name": "Review",
+        "text": "A coordinator reviews every request."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Model benchmark",
+        "text": "Five models were compared on the same 3,940 unseen cases. The best two, LightGBM and CatBoost, were tuned and combined into the final model.",
+        "note": "Trained on synthetic data: 19,699 client and counselor pairs.",
+        "columns": [
+          "Model",
+          "Accuracy",
+          "F1",
+          "ROC-AUC"
+        ],
+        "rows": [
+          [
+            "Always the most common answer",
+            "53.3%",
+            "–",
+            "–"
+          ],
+          [
+            "Random Forest",
+            "76.3%",
+            "74.8%",
+            "86.6%"
+          ],
+          [
+            "K-Nearest Neighbors",
+            "76.5%",
+            "75.1%",
+            "86.0%"
+          ],
+          [
+            "Neural Network",
+            "78.4%",
+            "76.0%",
+            "89.2%"
+          ],
+          [
+            "LightGBM",
+            "79.4%",
+            "78.6%",
+            "90.0%"
+          ],
+          [
+            "CatBoost",
+            "79.7%",
+            "78.6%",
+            "90.1%"
+          ],
+          [
+            "Final model",
+            "80.4%",
+            "79.3%",
+            "90.4%"
+          ]
+        ],
+        "strong": 6
+      },
+      {
+        "heading": "Feature importance",
+        "text": "The counselor’s specialty matters most, more than twice as much as any other factor.",
+        "bars": [
+          {
+            "label": "Counselor specializes in the concern",
+            "value": 39.2
+          },
+          {
+            "label": "Works in the way the client prefers",
+            "value": 17.6
+          },
+          {
+            "label": "That way of working suits the concern",
+            "value": 14.3
+          },
+          {
+            "label": "Counselor’s experience",
+            "value": 10.3
+          },
+          {
+            "label": "Client had counseling before",
+            "value": 8.2
+          },
+          {
+            "label": "Gender the client prefers",
+            "value": 4.9
+          },
+          {
+            "label": "Same ethnicity",
+            "value": 3.5
+          },
+          {
+            "label": "Age gap",
+            "value": 2.0
+          }
+        ]
+      }
+    ],
+    "next": "A safety check before matching, recommended by the counselors who reviewed the system. A client in serious distress would be guided to a person first."
+  },
+  {
+    "id": "pawpal",
+    "name": "PawPal",
+    "kind": "Pet adoption app · Payment gateway integration",
+    "summary": "A mobile app for adopting pets, donating and asking for a rescue.",
+    "stack": [
+      "Flutter",
+      "PHP",
+      "MySQL",
+      "Billplz"
+    ],
+    "demo": "swipe",
+    "code": "https://github.com/Jujulka26/pawpal",
+    "highlights": [
+      {
+        "skill": "Mobile development",
+        "heading": "Help in 3 ways",
+        "text": "Built with Flutter. Anyone can search the pets and filter them by type, even without an account.",
+        "picture": {
+          "src": "/projects/pawpal-listing.webp",
+          "alt": "Pet listings, each marked Adoption, Donation Request or Help/Rescue",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Payment gateway integration",
+        "heading": "Saved when paid",
+        "text": "A money donation is saved only after the server checks the signature from Billplz. Payments run in test mode.",
+        "picture": {
+          "src": "/projects/pawpal-donate.webp",
+          "alt": "Donation form for a cat named Oyen, with a type and an amount",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "API and database design",
+        "heading": "Every gift listed",
+        "text": "A PHP API keeps food, medical help and money in one history, open only to the donor.",
+        "picture": {
+          "src": "/projects/pawpal-history.webp",
+          "alt": "My Donations: money, medical and food donations for Oyen",
+          "width": 780,
+          "height": 1060
+        }
+      }
+    ],
+    "steps": [
+      {
+        "name": "Create the bill",
+        "text": "The server creates it with the amount the donor chose."
+      },
+      {
+        "name": "Pay",
+        "text": "The donor pays on the Billplz page."
+      },
+      {
+        "name": "Verify",
+        "text": "The server checks the signature that Billplz sends back."
+      },
+      {
+        "name": "Record",
+        "text": "The donation is saved once, with the amount on the bill."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Who it helps",
+        "text": "A pet needs more than an adopter. PawPal lets people help at every stage, even if they can’t take a pet home.",
+        "outcomes": [
+          {
+            "name": "Adopters",
+            "text": "Anyone can find a pet, even without an account."
+          },
+          {
+            "name": "Donors",
+            "text": "They can give food, medical help or money to a specific pet, without adopting it."
+          },
+          {
+            "name": "Rescuers",
+            "text": "They can post an animal in trouble, with photos and its location."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "k8s-pipeline",
     "name": "K8s Pipeline",
-    "kind": "CI/CD pipeline",
-    "summary": "An automated pipeline that tests, scans, builds and deploys an application to Kubernetes.",
-    "purpose": "Stops a failing build before it reaches users.",
+    "kind": "CI/CD · Container orchestration · Test automation",
+    "summary": "Tests, scans, builds and deploys an application to Kubernetes.",
     "stack": [
-      { "name": "GitHub Actions", "use": "CI/CD" },
-      { "name": "Docker", "use": "Containers" },
-      { "name": "Kubernetes", "use": "Orchestration" },
-      { "name": "Grafana", "use": "Monitoring" }
+      "GitHub Actions",
+      "Docker",
+      "Cypress",
+      "Terraform",
+      "Kubernetes",
+      "Prometheus",
+      "Grafana"
     ],
     "demo": "pipeline",
-    "code": "https://github.com/Jujulka26/k8s-devops-pipeline"
+    "code": "https://github.com/Jujulka26/k8s-devops-pipeline",
+    "highlights": [
+      {
+        "skill": "Continuous integration",
+        "heading": "Failures stop it",
+        "text": "GitHub Actions runs every test on each push. A version that breaks in the browser is never published.",
+        "facts": [
+          {
+            "value": "Unit tests",
+            "label": "JUnit, Mockito and Vitest"
+          },
+          {
+            "value": "Security scan",
+            "label": "npm audit"
+          },
+          {
+            "value": "Browser tests",
+            "label": "Cypress, on a temporary copy of the app"
+          }
+        ]
+      },
+      {
+        "skill": "Continuous delivery",
+        "heading": "Tested, then sent",
+        "text": "Kubernetes gets the exact Docker images that passed. Deployment starts by hand, because a running cluster costs money.",
+        "facts": [
+          {
+            "value": "Tested",
+            "label": "The images are built once"
+          },
+          {
+            "value": "Published",
+            "label": "Only after the tests pass"
+          },
+          {
+            "value": "Deployed",
+            "label": "The same images, found by their commit"
+          }
+        ]
+      },
+      {
+        "skill": "Cloud infrastructure and monitoring",
+        "heading": "Always watched",
+        "text": "Terraform creates the cluster on Google Cloud. Helm installs the monitoring with every deployment.",
+        "facts": [
+          {
+            "value": "Prometheus",
+            "label": "Collects the numbers"
+          },
+          {
+            "value": "Grafana",
+            "label": "Shows them on a dashboard"
+          },
+          {
+            "value": "Kubernetes",
+            "label": "Restarts a back end that stops answering"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "Test",
+        "text": "JUnit and Vitest run on every push, and npm audit checks the packages."
+      },
+      {
+        "name": "Build",
+        "text": "Docker images are built, tested in a browser with Cypress, then published."
+      },
+      {
+        "name": "Deploy",
+        "text": "Terraform prepares the cluster, and Kubernetes rolls out the images."
+      },
+      {
+        "name": "Monitor",
+        "text": "Prometheus and Grafana follow the running system."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "One full run",
+        "text": "All 28 tests passed, and the new Docker images were published in just over four minutes.",
+        "note": "Run on GitHub Actions on 25 December 2026.",
+        "columns": [
+          "Step",
+          "Result",
+          "Time"
+        ],
+        "rows": [
+          [
+            "Unit tests",
+            "20 passed",
+            "39 s"
+          ],
+          [
+            "Package check",
+            "0 known problems",
+            "< 1 s"
+          ],
+          [
+            "Build the images",
+            "Built",
+            "60 s"
+          ],
+          [
+            "Browser tests",
+            "8 passed",
+            "47 s"
+          ],
+          [
+            "Publish the images",
+            "Published",
+            "9 s"
+          ],
+          [
+            "Whole run, with setup",
+            "Passed",
+            "4 min 16 s"
+          ]
+        ],
+        "strong": 5
+      }
+    ]
   },
   {
     "id": "neuronurture",
     "name": "NeuroNurture",
-    "kind": "Learning games for children",
-    "summary": "A set of autism-friendly learning games with saved progress.",
-    "purpose": "Uses calm screens and simple interactions to keep children focused on one task at a time.",
+    "kind": "Educational games · Accessible design",
+    "summary": "Autism-friendly learning games for children aged 5 to 8, with saved progress for parents.",
     "stack": [
-      { "name": "Flutter", "use": "Mobile app" },
-      { "name": "Firebase", "use": "Data storage" }
+      "Flutter",
+      "Firebase"
     ],
     "demo": "shapes",
-    "code": "https://github.com/Jujulka26/neuro-nurture"
+    "code": "https://github.com/Jujulka26/neuro-nurture",
+    "highlights": [
+      {
+        "skill": "Accessible design",
+        "heading": "One task at a time",
+        "text": "Made for autistic children aged 5 to 8: one spoken instruction and a few large pictures on each screen.",
+        "picture": {
+          "src": "/projects/neuronurture-games.webp",
+          "alt": "Two games: choose the pink picture, and sort three numbers from small to large",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Data and privacy",
+        "heading": "For parents too",
+        "text": "Parents see the average, best and last score of each game. Database rules let them read only their own data.",
+        "picture": {
+          "src": "/projects/neuronurture-progress.webp",
+          "alt": "Parent dashboard with a line chart of scores in the colour game",
+          "width": 780,
+          "height": 530
+        },
+        "facts": [
+          {
+            "value": "10 scores",
+            "label": "The latest ones, on one chart"
+          },
+          {
+            "value": "4-digit PIN",
+            "label": "Keeps the dashboard for parents"
+          }
+        ]
+      },
+      {
+        "skill": "Offline-first architecture",
+        "heading": "Works offline",
+        "text": "A child can keep playing without internet, and no score is lost.",
+        "facts": [
+          {
+            "value": "Played",
+            "label": "With or without internet"
+          },
+          {
+            "value": "Saved",
+            "label": "On the device first"
+          },
+          {
+            "value": "Sent",
+            "label": "When the internet is back"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "Play",
+        "text": "Three games train shapes, colors and number order."
+      },
+      {
+        "name": "Save",
+        "text": "Each score is stored on the device, then sent to Firestore when there is internet."
+      },
+      {
+        "name": "Review",
+        "text": "Parents open the dashboard with a PIN and follow the progress."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Skills practiced",
+        "text": "Each game practices a different learning skill, and parents can follow how their child is doing over time.",
+        "outcomes": [
+          {
+            "name": "Attention",
+            "text": "The color game practices color recognition and focus."
+          },
+          {
+            "name": "Memory",
+            "text": "The number game practices sequencing and working memory."
+          },
+          {
+            "name": "Visual skills",
+            "text": "The shape game practices sorting and visual processing."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "indoor-monitor",
     "name": "Indoor Monitor",
-    "kind": "IoT monitoring system",
-    "summary": "An ESP32 system that tracks temperature and gas levels, and activates a fan and buzzer when readings are unsafe.",
-    "purpose": "Alerts occupants and responds automatically, before anyone needs to check a screen.",
+    "kind": "IoT · Embedded systems",
+    "summary": "Tracks temperature and gas, and starts a fan and buzzer when unsafe.",
     "stack": [
-      { "name": "ESP32", "use": "Microcontroller" },
-      { "name": "Arduino C++", "use": "Firmware" },
-      { "name": "Flask", "use": "Web server" },
-      { "name": "SQLite", "use": "Data storage" }
+      "ESP32",
+      "Arduino C++",
+      "Flask",
+      "SQLite"
     ],
     "demo": "monitor",
-    "code": "https://github.com/Jujulka26/indoor-environment-monitor"
+    "code": "https://github.com/Jujulka26/indoor-environment-monitor",
+    "highlights": [
+      {
+        "skill": "Web development",
+        "heading": "One clear status",
+        "text": "A Flask web app turns the readings into one word and says what to do.",
+        "picture": {
+          "src": "/projects/monitor-status.webp",
+          "alt": "Web dashboard with the status Warning, advice to increase ventilation, and readings for temperature, humidity, gas and light",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Embedded systems",
+        "heading": "It acts by itself",
+        "text": "The ESP32 reads the sensors and decides on the device itself, so the fan does not wait for the web app.",
+        "facts": [
+          {
+            "value": "4 sensors",
+            "label": "Temperature with humidity, gas, light and sound"
+          },
+          {
+            "value": "3 levels",
+            "label": "Normal, Warning and Critical"
+          },
+          {
+            "value": "10 seconds",
+            "label": "Between uploads, and it can be changed"
+          }
+        ]
+      },
+      {
+        "skill": "Remote device control",
+        "heading": "Or you take over",
+        "text": "Leave the fan on automatic, or switch it from the web app. Only the owner of the device can.",
+        "picture": {
+          "src": "/projects/monitor-control.webp",
+          "alt": "Device settings: fan control with Auto, Manual ON and Manual OFF, an alerts switch and the limits",
+          "width": 780,
+          "height": 1060
+        }
+      }
+    ],
+    "steps": [
+      {
+        "name": "Sense",
+        "text": "Four sensors read temperature, humidity, gas, light and sound."
+      },
+      {
+        "name": "Decide",
+        "text": "The ESP32 compares temperature and gas with the limits."
+      },
+      {
+        "name": "Act",
+        "text": "It starts the fan and sounds the buzzer when needed."
+      },
+      {
+        "name": "Sync",
+        "text": "Readings go to the server over Wi-Fi, and new limits come back."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "When it reacts",
+        "text": "Temperature or gas alone is enough to raise the status.",
+        "note": "These are the starting limits. The owner can change them.",
+        "columns": [
+          "Status",
+          "Temperature",
+          "Gas",
+          "Fan",
+          "Buzzer"
+        ],
+        "rows": [
+          [
+            "Normal",
+            "Below 33 °C",
+            "Below 150",
+            "Off",
+            "Off"
+          ],
+          [
+            "Warning",
+            "From 33 °C",
+            "From 150",
+            "On",
+            "Off"
+          ],
+          [
+            "Critical",
+            "From 36 °C",
+            "From 400",
+            "On",
+            "On"
+          ]
+        ]
+      }
+    ]
   },
   {
     "id": "network-dashboard",
     "name": "Network Dashboard",
-    "kind": "Interface prototype",
-    "summary": "A front-end prototype for monitoring a building’s network, with floor plans, alerts and bandwidth charts. It runs on sample data.",
-    "purpose": "Explores how a support team could find a fault faster by seeing it on the floor plan.",
+    "kind": "Front-end prototype · Data visualization",
+    "summary": "A prototype for finding a network fault on the building’s floor plan.",
     "stack": [
-      { "name": "Next.js", "use": "Framework" },
-      { "name": "TypeScript", "use": "Language" }
+      "Next.js",
+      "TypeScript"
     ],
     "demo": "website",
     "code": "https://github.com/Jujulka26/network-status-dashboard",
-    "live": { "label": "Open prototype", "url": "https://jujulka26.github.io/network-status-dashboard/" },
-    "image": { "src": "/projects/network-dashboard.webp", "alt": "Network dashboard with device and bandwidth panels" }
+    "live": {
+      "label": "Open prototype",
+      "url": "https://jujulka26.github.io/network-status-dashboard/"
+    },
+    "image": {
+      "src": "/projects/network-dashboard.webp",
+      "alt": "Network dashboard with device and bandwidth panels"
+    },
+    "highlights": [
+      {
+        "skill": "Interface design",
+        "heading": "Clear alerts",
+        "text": "Each alert says what went wrong and jumps to the affected device.",
+        "picture": {
+          "src": "/projects/network-alerts.webp",
+          "alt": "List of alerts, with a failed switch in red at the top",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Data visualization",
+        "heading": "Floor by floor",
+        "text": "Floor plans, a network map and a live chart. The floor with a failed device stands out in red.",
+        "picture": {
+          "src": "/projects/network-floors.webp",
+          "alt": "Four floors of a building, with one device down on floor 3",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Front-end development",
+        "heading": "Made to be tried",
+        "text": "A front-end prototype in Next.js and TypeScript, open for anyone to explore.",
+        "facts": [
+          {
+            "value": "Sample data",
+            "label": "The devices and alerts are examples"
+          },
+          {
+            "value": "Simulated",
+            "label": "Live updates run in the browser"
+          },
+          {
+            "value": "3 languages",
+            "label": "English, Chinese and Malay"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "Detect",
+        "text": "The alert list shows what failed and when."
+      },
+      {
+        "name": "Locate",
+        "text": "One click opens the device, with its floor, rack and address."
+      },
+      {
+        "name": "Trace",
+        "text": "The network map shows what is connected to it."
+      }
+    ]
   }
 ]

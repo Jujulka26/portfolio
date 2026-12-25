@@ -1,56 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Settings } from "./Settings";
 
-export function Nav({ name, email, items }: { name: string; email: string; items: { id: string; label: string }[] }) {
-  const [open, setOpen] = useState(false);
-  const [here, setHere] = useState("home");
-  const toggle = useRef<HTMLButtonElement>(null);
-  const bar = useRef<HTMLElement>(null);
+export function Nav({ name }: { name: string }) {
+  const path = usePathname();
+  const [atProjects, setAtProjects] = useState(false);
 
+  // The projects are part of the first page, so the menu follows the scroll there.
   useEffect(() => {
-    const spy = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setHere(e.target.id)),
-      { rootMargin: "-25% 0px -74% 0px" },
-    );
-    document.querySelectorAll("main > section[id]").forEach((section) => spy.observe(section));
+    const projects = document.getElementById("projects");
+    if (!projects) return;
+    const spy = new IntersectionObserver(([entry]) => setAtProjects(entry.isIntersecting), { rootMargin: "-40% 0px -59% 0px" });
+    spy.observe(projects);
     return () => spy.disconnect();
-  }, []);
+  }, [path]);
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: PointerEvent) => {
-      if (!bar.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [open]);
-
+  const home = path === "/";
   return (
-    <header
-      ref={bar}
-      className="nav"
-      onKeyDown={(e) => {
-        if (e.key !== "Escape" || !open) return;
-        setOpen(false);
-        toggle.current?.focus();
-      }}
-    >
+    <header className="nav">
       <div className="wrap">
-        <a className="me" href="#home">{name}</a>
+        <Link className="me" href="/">{name}</Link>
         <nav aria-label="Main">
-          <button ref={toggle} className="toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
-            {open ? "Close" : "Menu"}
-          </button>
-          <ul id="menu" className={open ? "open" : undefined}>
-            {items.map(({ id, label }) => (
-              <li key={id} className={id === "contact" ? "phone-only" : undefined}>
-                <a href={`#${id}`} aria-current={here === id ? "true" : undefined} onClick={() => setOpen(false)}>{label}</a>
-              </li>
-            ))}
-          </ul>
+          <Link className="to-home" href="/" aria-current={home && !atProjects ? "page" : undefined}>Home</Link>
+          <Link href="/#projects" aria-current={path.startsWith("/projects") || (home && atProjects) ? "true" : undefined}>Projects</Link>
+          <Link href="/about" aria-current={path.startsWith("/about") ? "page" : undefined}>About</Link>
         </nav>
-        <a className="btn quiet" href={`mailto:${email}`}>Email me</a>
+        <Settings />
       </div>
     </header>
   );

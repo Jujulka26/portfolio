@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { prefersLessMotion } from "@/lib/motion";
 
 const steps = [
-  { name: "Unit tests", tool: "JUnit, Vitest" },
-  { name: "Security scan", tool: "Snyk" },
-  { name: "End-to-end tests", tool: "Cypress" },
+  { name: "Test and scan", tool: "JUnit, npm audit" },
   { name: "Build images", tool: "Docker" },
+  { name: "End-to-end tests", tool: "Cypress" },
+  { name: "Publish images", tool: "GitHub registry" },
   { name: "Deploy", tool: "Kubernetes" },
   { name: "Monitor", tool: "Grafana" },
 ];

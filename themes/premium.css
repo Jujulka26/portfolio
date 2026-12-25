@@ -6,6 +6,7 @@
   --text: #f4f1ec;
   --text-soft: #c6c3bd;
   --line: #2c2d31;
+  --track: #f4f1ec59;
   --panel: #17181b;
   --control: #212226;
   --control-hover: #303137;
@@ -16,31 +17,44 @@
   --danger: #ff9d8c;
   --radius: 10px;
   --radius-large: 16px;
-  --panel-shadow: inset 0 1px 0 #fff3dc40, 0 -24px 80px -40px #f0d2a44d;
+  --panel-shadow: inset 0 1px 0 #fff3dc4d, 0 2px 4px #0008, 0 38px 70px -18px #000c;
   --photo-background: linear-gradient(#3a3631, #212226);
-  --knob: radial-gradient(circle, #fff6e6, #f0d2a4 65%);
-  --knob-shadow: 0 0 44px #f0d2a480;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
   color-scheme: dark;
 }
 
-[data-theme="premium"] .hero .backdrop {
-  background: url("./premium/wall.webp") 100% 40% / cover;
-  mask-image: linear-gradient(#0000, #0003 8%, #0009 18%, #000 32%, #000 50%, #000a 68%, #0003 86%, #0000 98%);
-  animation: lamp-on 1.6s 0.1s var(--ease) both;
+/* The wall on the first page, drawn once for each range of screen widths. The numbers are its height in page pixels. */
+[data-theme="premium"] .sculpture { background-image: url("./premium/wall-laptop.webp"); background-size: 100% max(4620px, calc(100% + 980px - var(--nav) - var(--hero))); }
+@media (min-width: 1700px) {
+  [data-theme="premium"] .sculpture { background-image: url("./premium/wall-wide.webp"); }
 }
+@media (max-width: 1250px) {
+  [data-theme="premium"] .sculpture { background-image: url("./premium/wall-tablet.webp"); background-size: 100% max(4458px, calc(100% + 980px - var(--nav) - var(--hero))); }
+}
+@media (max-width: 900px) {
+  [data-theme="premium"] .sculpture { background-image: url("./premium/wall-phone.webp"); background-size: 100% max(5938px, calc(100% + 980px - var(--nav) - var(--hero))); }
+}
+[data-theme="premium"] .cover.drawn { background: radial-gradient(90% 120% at 82% -10%, #37322c, #1b1b1d 52%, var(--panel)); }
+
+/* The other pages keep the lit wall. */
 [data-theme="premium"] .contact .backdrop {
   background: linear-gradient(#0d0e10, #0d0e1080 40%, #0d0e10b0), url("./premium/wall.webp") 100% 40% / cover;
 }
-@keyframes lamp-on { from { filter: brightness(0.12); } }
+
+[data-theme="premium"] [data-lamp="1"] { background-image: url("./premium/lamp-1.webp"); }
+[data-theme="premium"] [data-lamp="2"] { background-image: url("./premium/lamp-2.webp"); }
+[data-theme="premium"] [data-lamp="3"] { background-image: url("./premium/lamp-3.webp"); }
+[data-theme="premium"] [data-lamp="4"] { background-image: url("./premium/lamp-4.webp"); }
+[data-theme="premium"] [data-lamp="5"] { background-image: url("./premium/lamp-5.webp"); }
+[data-theme="premium"] [data-lamp="6"] { background-image: url("./premium/lamp-6.webp"); }
+[data-theme="premium"] .stage:not(.swipe-stage) { background: radial-gradient(120% 90% at 70% 0, #302d29, var(--panel) 75%); }
+[data-theme="premium"] .scene.opening .wall { mask-image: linear-gradient(#0000, #000 14%, #000 70%, #0000); }
+/* Words stand on the lower part of this wall, so the light is strongest above them. */
+[data-theme="premium"] #education .wall { mask-image: linear-gradient(#0000, #0003 18%, #0005 34%, #000a 46%, #000b 52%, #0007 62%, #0005 75%, #0003 91%, #0000); }
 
 @media (max-width: 900px) {
-  [data-theme="premium"] .hero .backdrop {
-    inset: 0 0 34%;
-    background-image: url("./premium/wall-small.webp");
-    background-position: 86% 40%;
-    mask-image: linear-gradient(#0000, #0003 7%, #0009 16%, #000 30%, #000 44%, #0009 66%, #0002 86%, #0000);
-  }
+  /* On a phone the words stand on the light itself, so the wall is darker. */
+  [data-theme="premium"] .scene .wall::after { content: ""; position: absolute; inset: 0; background: #0d0e1094; }
   [data-theme="premium"] .contact .backdrop {
     background-image: linear-gradient(#0d0e10, #0d0e1080 40%, #0d0e10b0), url("./premium/wall-small.webp");
   }

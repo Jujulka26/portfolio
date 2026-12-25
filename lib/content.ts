@@ -23,8 +23,7 @@ export const profileSchema = z.strictObject({
   intro: text,
   headline: text,
   about: text,
-  facts: z.array(z.strictObject({ label: text, value: text })),
-  strengths: z.array(z.strictObject({ name: text, text, tools: z.array(text).min(1) })),
+  languages: z.array(text).min(1),
   contact: text,
   email: z.email(),
   github: link,
@@ -32,18 +31,51 @@ export const profileSchema = z.strictObject({
   cv: file.optional(),
 });
 
+const picture = z.strictObject({ src: file, alt: text, width: z.number().int(), height: z.number().int() });
+
+/** One thing to remember about a project, named by the skill behind it: a real screen, a few facts in large letters, or both. */
+export const highlightSchema = z
+  .strictObject({
+    skill: text,
+    heading: text,
+    text,
+    picture: picture.optional(),
+    facts: z.array(z.strictObject({ value: text, label: text })).min(1).optional(),
+  })
+  .refine((h) => h.picture || h.facts, "Needs a picture, facts or both");
+
+/** A result worth more room, only where a project has one: a few words, then a table, bars or a few outcomes. `strong` is the table row to notice, counted from 0. */
+export const sectionSchema = z
+  .strictObject({
+    heading: text,
+    text,
+    note: text.optional(),
+    outcomes: z.array(z.strictObject({ name: text, text })).min(2).max(4).optional(),
+    columns: z.array(text).min(2).optional(),
+    rows: z.array(z.array(text)).min(1).optional(),
+    strong: z.number().int().min(0).optional(),
+    bars: z.array(z.strictObject({ label: text, value: z.number().min(0).max(100) })).min(2).optional(),
+  })
+  .refine((s) => [s.rows, s.bars, s.outcomes].filter(Boolean).length === 1, "Needs one of: rows, bars or outcomes")
+  .refine((s) => Boolean(s.columns) === Boolean(s.rows), "columns and rows go together")
+  .refine((s) => !s.rows || s.rows.every((row) => row.length === s.columns?.length), "Every row needs one value for each column")
+  .refine((s) => s.strong === undefined || s.strong < (s.rows?.length ?? 0), "strong must be the number of a row, counted from 0");
+
 export const projectSchema = z
   .strictObject({
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use small letters, numbers and dashes, like my-project"),
     name: text,
     kind: text,
     summary: text,
-    purpose: text,
-    stack: z.array(z.strictObject({ name: text, use: text })).min(1),
+    stack: z.array(text).min(1),
     demo: z.enum(["swipe", "matching", "pipeline", "shapes", "monitor", "website"]).optional(),
     code: link.optional(),
     live: z.strictObject({ label: text, url: link }).optional(),
     image: z.strictObject({ src: file, alt: text }).optional(),
+    highlights: z.array(highlightSchema).min(1),
+    steps: z.array(z.strictObject({ name: text, text })).min(2).max(5),
+    sections: z.array(sectionSchema).default([]),
+    next: text.optional(),
   })
   .refine((p) => p.demo !== "website" || (p.live && p.image), "The website demo needs both live and image");
 
@@ -62,7 +94,6 @@ export const schoolSchema = z
 
 export const educationSchema = z.strictObject({
   schools: z.array(schoolSchema),
-  years: z.array(z.strictObject({ year, text })),
 });
 
 export const jobSchema = z
@@ -87,6 +118,7 @@ export const certificateSchema = z.strictObject({
 
 export type Profile = z.infer<typeof profileSchema>;
 export type Project = z.infer<typeof projectSchema>;
+export type Section = z.infer<typeof sectionSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Education = z.infer<typeof educationSchema>;
 export type Job = z.infer<typeof jobSchema>;
