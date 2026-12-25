@@ -146,12 +146,7 @@ Put the PDF in `public/`, then add `"cv": "/wee-jun-jeang-cv.pdf"` to `profile.j
 <details>
 <summary><b>Change the theme</b></summary>
 
-| Theme | File in `themes/` | Status |
-|---|---|---|
-| Neo-Swiss Brutalism | `neo-swiss.css` | In use |
-| Modern | `premium.css` | Archived |
-
-In `app/layout.tsx`, import the theme's file and set `data-theme`. The Dark colors of Neo-Swiss Brutalism are at the end of its file. Modern has one look only.
+The theme in use is `themes/neo-swiss.css`, and its Dark colors are at the end of the file. To use another theme, add its file to `themes/`. Then import it in `app/layout.tsx` and set `data-theme`.
 
 </details>
 
@@ -163,7 +158,7 @@ components/         parts of the pages
 components/demos/   the working demos
 content/            all words and results
 lib/                content check, demo logic and settings
-themes/             colors, fonts and pictures of each look
+themes/             colors, fonts and pictures
 public/projects/    screenshots of the projects
 assets/             photos and their credits
 ```
